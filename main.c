@@ -63,10 +63,24 @@ static bool is_narrow(cui_ctx *ui) {
 }
 
 static void brand(cui_ctx *ui) {
+    static cui_texture logo_tex = 0;
+    static int logo_w = 0, logo_h = 0;
+    static bool logo_tried = false;
+    if (!logo_tried) {
+        const char *paths[] = { "src/assets/logo.png", "assets/logo.png", "logo.png" };
+        logo_tried = true;
+        for (int i = 0; i < 3 && !logo_tex; i++) {
+            logo_tex = cui_image_load(ui, paths[i], &logo_w, &logo_h);
+        }
+    }
     cui_row(ui, .gap = 10, .pad_x = 8, .pad_top = 6, .pad_bottom = 16, .align = CUI_ALIGN_CENTER) {
-        cui_box(ui, .width = CUI_PX(28), .height = CUI_PX(28), .radius = 8, .bg = CUI_COLOR_ACCENT, .dir = CUI_STACK,
-                .align = CUI_ALIGN_CENTER, .justify = CUI_JUSTIFY_CENTER) {
-            cui_text(ui, "N", .font = CUI_FONT_DISPLAY, .size = 15, .color = CUI_COLOR_ACCENT_FOREGROUND);
+        if (logo_tex) {
+            cui_image_ex(ui, logo_tex, &(cui_image_opts){ .width = 28, .height = 28 });
+        } else {
+            cui_box(ui, .width = CUI_PX(28), .height = CUI_PX(28), .radius = 8, .bg = CUI_COLOR_ACCENT, .dir = CUI_STACK,
+                    .align = CUI_ALIGN_CENTER, .justify = CUI_JUSTIFY_CENTER) {
+                cui_text(ui, "N", .font = CUI_FONT_DISPLAY, .size = 15, .color = CUI_COLOR_ACCENT_FOREGROUND);
+            }
         }
         cui_text(ui, "Nummus", .font = CUI_FONT_MEDIUM, .size = 16, .nowrap = true);
     }

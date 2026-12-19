@@ -51,6 +51,15 @@ add_executable(nummus
     src/ui/settings_page.c)
 target_include_directories(nummus PRIVATE src)
 target_link_libraries(nummus PRIVATE cui::cui sqlite3)
+if(WIN32)
+    target_sources(nummus PRIVATE src/app.rc)
+endif()
+
+add_custom_command(TARGET nummus POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:nummus>/assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_SOURCE_DIR}/src/assets/logo.png"
+        "$<TARGET_FILE_DIR:nummus>/assets/logo.png")
 cui_app_target(nummus)
 
 # Data and service tests: no CUI dependency.
