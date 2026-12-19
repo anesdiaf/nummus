@@ -4,6 +4,8 @@ Nummus is a desktop personal-finance and expense-tracking application
 written in C. It uses CUI for the user interface, SQLite for storage,
 and CMake for builds. The default theme is dark.
 
+![Nummus screenshot](src/assets/screenshot.png)
+
 ## Build
 
 Requirements:
